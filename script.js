@@ -117,10 +117,14 @@
       const num=en.target.querySelector?.('[data-conta]');
       if(num&&!num.dataset.feito){
         num.dataset.feito=1;
-        const alvo=+num.dataset.conta;const ini=performance.now();
+        const alvo=+num.dataset.conta;
+        // duração proporcional ao valor: números pequenos não ficam "presos"
+        // perto do fim, como acontecia com a curva de desaceleração cúbica.
+        const duracao=Math.min(1300,Math.max(500,alvo*30));
+        const ini=performance.now();
         (function passo(n){
-          const k=Math.min(1,(n-ini)/1400);
-          num.textContent=Math.floor(alvo*(1-Math.pow(1-k,3)));
+          const k=Math.min(1,(n-ini)/duracao);
+          num.textContent=Math.round(alvo*k);
           if(k<1)requestAnimationFrame(passo);
         })(ini);
       }

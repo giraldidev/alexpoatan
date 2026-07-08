@@ -358,8 +358,8 @@ p.lead strong{color:var(--ouro-claro);font-weight:600}
 .evento{position:relative;padding:0 0 46px 26px}
 .evento::before{
   content:'';position:absolute;left:0;top:6px;width:16px;height:16px;
-  background:var(--preto);border:3px solid var(--urucum);border-radius:50%;
-  transform:translateX(-7px) rotate(45deg);border-radius:3px;
+  background:var(--preto);border:3px solid var(--urucum);border-radius:3px;
+  transform:translateX(-7px) rotate(45deg);
   box-shadow:0 0 16px rgba(200,55,30,.6);
 }
 @media(min-width:880px){
@@ -395,7 +395,10 @@ p.lead strong{color:var(--ouro-claro);font-weight:600}
   position:relative;width:100%;height:100%;
   transform-style:preserve-3d;transition:transform .8s cubic-bezier(.22,1,.36,1);
 }
-.flip-cena:hover .flip,.flip-cena.tocado .flip{transform:rotateY(180deg)}
+.flip-cena.tocado .flip{transform:rotateY(180deg)}
+@media(hover:hover) and (pointer:fine){
+  .flip-cena:hover .flip{transform:rotateY(180deg)}
+}
 .flip .lado{
   position:absolute;inset:0;border-radius:18px;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
