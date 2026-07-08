@@ -41,8 +41,8 @@ Linha do tempo completa (2009–2026), os 4 cinturões mundiais, a rivalidade co
 Não precisa de nada além de um navegador:
 
 ```bash
-git clone https://github.com/giraldidev/Poatan.git
-cd Poatan
+git clone https://github.com/giraldidev/alexpoatan.git
+cd alexpoatan
 # abra o index.html, ou sirva localmente:
 python -m http.server 8899
 ```
